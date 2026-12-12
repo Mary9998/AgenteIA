@@ -3,7 +3,7 @@ Assistente RAG de Políticas Internas (RH)
 - Streamlit (interface)
 - LangChain com LCEL (orquestração)
 - FAISS (banco vetorial)
-- OpenAI (embeddings + LLM)
+- GoogleGemini (embeddings + LLM)
 """
 
 import streamlit as st #criar interface 
@@ -48,9 +48,9 @@ banco_vetores = criar_banco_vetores(lista_blocos)
 #Lógica do agente   de IA
 
 def criar_chain_agente():
-    prompt_template = ChatPromptTemplate.from_template ( """Voce é um assistente de politicass de RH, responsa as perguntas da politica interna da empresa: 
-    Use apenas as informações do contexto para responder. Se não encontrar as resspostas, diga claramente que não sabe responder.
-    Responda em POrtugues do Brasil de forma clara e objetiva
+    prompt_template = ChatPromptTemplate.from_template ( """Voce é um assistente de politicas de RH, responds as perguntas da politica interna da empresa: 
+    Use apenas as informações do contexto para responder. Se não encontrar as respostas, diga claramente que não sabe responder.
+    Responda em Portugues do Brasil de forma clara e objetiva
     Contexto: {context}
     A pergunta: {question}
     Resposta:
