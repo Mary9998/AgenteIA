@@ -37,6 +37,7 @@ def separar_em_blocos(texto_pdf):
 lista_blocos = separar_em_blocos(texto_pdf)
 #print(len(lista_blocos))
 #print(lista_blocos[0])
+@st.cache_resource
 def criar_banco_vetores(lista_bloco):
     ferramenta_embedding = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
     banco_vetores = FAISS.from_documents(lista_blocos, ferramenta_embedding)
